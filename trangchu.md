@@ -198,36 +198,78 @@ title: "Chăm sóc trước phẫu thuật"
       timeEl.textContent = `~${minutes} phút`;
     }
 
-    // 2. Tự động đếm lượt xem riêng theo từng trang trên GitHub Pages
-    const viewEl = document.getElementById('page-view-count');
-    if (!viewEl) return;
-
-    const hostKey = window.location.hostname.replace(/[^a-z0-9]+/gi, '-').toLowerCase() || 'github-medical';
+    // Khởi tạo định danh trang duy nhất trên GitHub Pages
+    const hostKey = window.location.hostname.replace(/[^a-z0-9]+/gi, '-').toLowerCase() || 'github-npwt';
     const pageKey = (window.location.pathname || 'home')
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '') || 'home';
 
-    const sessionFlag = 'viewed_' + pageKey;
-    const hasViewed = sessionStorage.getItem(sessionFlag);
+    const viewEl = document.getElementById('page-view-count');
+    const readEl = document.getElementById('page-read-count');
 
-    const apiUrl = hasViewed
-      ? `https://api.counterapi.dev/v1/${hostKey}/${pageKey}`
-      : `https://api.counterapi.dev/v1/${hostKey}/${pageKey}/up`;
+    // Hàm gọi CounterAPI chung
+    function updateCounter(key, isIncrement, element) {
+      if (!element) return;
+      const url = isIncrement
+        ? `https://api.counterapi.dev/v1/${hostKey}/${key}/up`
+        : `https://api.counterapi.dev/v1/${hostKey}/${key}`;
 
-    fetch(apiUrl)
-      .then((res) => res.json())
-      .then((data) => {
-        if (typeof data.count === 'number') {
-          viewEl.textContent = data.count.toLocaleString('vi-VN');
-          if (!hasViewed) sessionStorage.setItem(sessionFlag, '1');
-        } else {
-          viewEl.textContent = '1';
+      fetch(url)
+        .then((res) => res.json())
+        .then((data) => {
+          element.textContent = (typeof data.count === 'number')
+            ? data.count.toLocaleString('vi-VN')
+            : '1';
+        })
+        .catch(() => {
+          element.textContent = '—';
+        });
+    }
+
+    // 2. Đếm Lượt xem (View) - 1 lần mỗi phiên truy cập
+    const viewFlag = 'viewed_' + pageKey;
+    const hasViewed = sessionStorage.getItem(viewFlag);
+    updateCounter(pageKey, !hasViewed, viewEl);
+    if (!hasViewed) sessionStorage.setItem(viewFlag, '1');
+
+    // 3. Đếm Lượt đọc thực sự (Read) - ở lại >= 10 giây VÀ cuộn >= 80% bài viết
+    const readKey = pageKey + '-reads';
+    const readFlag = 'read_' + pageKey;
+    const hasRead = sessionStorage.getItem(readFlag);
+
+    // Hiển thị số lượt đọc hiện tại trước
+    updateCounter(readKey, false, readEl);
+
+    if (!hasRead && readEl) {
+      let timePassed = false;
+      let scrolledEnough = false;
+      let readRecorded = false;
+
+      function tryRecordRead() {
+        if (timePassed && scrolledEnough && !readRecorded) {
+          readRecorded = true;
+          sessionStorage.setItem(readFlag, '1');
+          updateCounter(readKey, true, readEl);
         }
-      })
-      .catch(() => {
-        viewEl.textContent = '—';
-      });
+      }
+
+      // Đủ 10 giây trên trang
+      setTimeout(() => {
+        timePassed = true;
+        tryRecordRead();
+      }, 10000);
+
+      // Cuộn xuống >= 80% chiều cao nội dung
+      window.addEventListener('scroll', () => {
+        if (scrolledEnough) return;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (docHeight <= 0 || (scrollTop / docHeight) >= 0.8) {
+          scrolledEnough = true;
+          tryRecordRead();
+        }
+      }, { passive: true });
+    }
   })();
 </script>
-
