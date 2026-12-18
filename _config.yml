@@ -18,8 +18,7 @@ baseurl: "/chamsocvetthuong.github.io"
 ###############################################
 
 navbar-links:
-  Trang chủ: "trangchu"
-  Liệu pháp hút áp lực âm: "lieuphaphutam"
+    Liệu pháp hút áp lực âm: "lieuphaphutam"
   Chăm sóc:
     - Chăm sóc trước phẫu thuật: "cstruocphauthuat"
     - Chăm sóc sau phẫu thuật: "cssauphauthuat"
