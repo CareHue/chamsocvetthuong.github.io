@@ -1,138 +1,233 @@
 ---
 layout: page
-title: "Liệu pháp hút áp lực âm là gì?"
+title: "Chăm sóc trước phẫu thuật"
 ---
 
 <style>
-  .npwt-content {
+  .med-content {
     line-height: 1.7;
-    color: #2c3e50;
+    color: #24292e;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
-  .npwt-lead {
-    font-size: 1.1rem;
-    padding: 15px 20px;
-    background-color: #f0f7ff;
-    border-left: 4px solid #0066cc;
-    border-radius: 4px;
+  .med-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 16px;
+    background-color: #f6f8fa;
+    border: 1px solid #d0d7de;
+    border-radius: 6px;
     margin-bottom: 24px;
-  }
-  .npwt-figure {
-    text-align: center;
-    margin: 28px 0;
-  }
-  .npwt-figure img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  }
-  .npwt-figure figcaption {
-    margin-top: 10px;
     font-size: 0.92rem;
-    color: #6c757d;
-    font-style: italic;
+    color: #57606a;
   }
-  .video-grid {
+  .med-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .med-badge {
+    background: #ddf4ff;
+    color: #0969da;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  .med-lead {
+    padding: 14px 18px;
+    background-color: #f0f7ff;
+    border-left: 4px solid #0969da;
+    border-radius: 4px;
+    margin-bottom: 18px;
+  }
+  .med-alert-danger {
+    padding: 16px 20px;
+    border-radius: 6px;
+    margin: 20px 0;
+    background-color: #ffebe9;
+    border-left: 4px solid #cf222e;
+  }
+  .med-alert-info {
+    padding: 16px 20px;
+    border-radius: 6px;
+    margin: 18px 0;
+    background-color: #fff8c5;
+    border-left: 4px solid #d4a72c;
+  }
+  .med-card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
-    margin: 20px 0 32px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 18px 0;
   }
-  .video-wrapper {
-    position: relative;
-    padding-bottom: 56.25%; /* Tỷ lệ 16:9 */
-    height: 0;
-    overflow: hidden;
+  .med-card {
+    padding: 16px 18px;
+    border: 1px solid #d0d7de;
     border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    background: #000;
+    background: #ffffff;
   }
-  .video-wrapper iframe {
+  .med-card h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+    color: #0969da;
+  }
+  .med-checklist {
+    list-style: none;
+    padding-left: 0;
+  }
+  .med-checklist li {
+    position: relative;
+    padding-left: 28px;
+    margin-bottom: 10px;
+  }
+  .med-checklist li::before {
+    content: "✔";
     position: absolute;
-    top: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
+    color: #1a7f37;
+    font-weight: bold;
   }
-  .video-caption {
-    margin-top: 8px;
-    font-size: 0.95rem;
+  .med-fasting-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .med-fasting-box {
     text-align: center;
-    color: #495057;
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid #ff8182;
+    border-radius: 8px;
+  }
+  .med-fasting-time {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #cf222e;
+    display: block;
   }
 </style>
 
-<div class="npwt-content" markdown="1">
+<div class="med-content" id="article-body">
 
-<div class="npwt-lead">
-  <strong>Liệu pháp hút áp lực âm (NPWT)</strong> là phương pháp điều trị vết thương tiên tiến, sử dụng áp suất âm để tạo môi trường thuận lợi nhất cho quá trình hồi phục mô.
-</div>
-
-## 1. Lợi ích nổi bật của phương pháp
-
-Liệu pháp này mang lại nhiều ưu điểm vượt trội trong chăm sóc và điều trị vết thương:
-
-- **Làm sạch hiệu quả:** Loại bỏ dịch viêm, dịch tiết và vi khuẩn tại ổ tổn thương.
-- **Kích thích tái tạo:** Tăng cường tuần hoàn máu cục bộ và thúc đẩy hình thành mô mới.
-- **Bảo vệ an toàn:** Giảm nguy cơ nhiễm trùng chéo từ môi trường bên ngoài.
-- **Tối ưu thời gian:** Rút ngắn đáng kể thời gian lành vết thương và nâng cao hiệu quả điều trị.
-
-<figure class="npwt-figure">
-  <img src="/assets/img/hethongmay.png" alt="Hệ thống máy hút áp lực âm">
-  <figcaption>Hình 1: Cấu tạo hệ thống máy hút áp lực âm trong điều trị vết thương.</figcaption>
-</figure>
-
-### Video minh họa: Hệ thống máy hút áp lực âm
-
-<div class="video-grid">
-  <div>
-    <div class="video-wrapper">
-      <iframe src="https://www.youtube.com/embed/2-9p-uYjFE4" title="Hệ thống máy hút áp lực âm - Phần 1" allowfullscreen></iframe>
-    </div>
-    <p class="video-caption">Video 1: Tổng quan hệ thống (<a href="https://www.youtube.com/watch?v=2-9p-uYjFE4" target="_blank" rel="noopener">Mở trên YouTube</a>)</p>
+  <!-- Thanh thông tin: Lượt xem & Thời gian đọc -->
+  <div class="med-meta-bar">
+    <span class="med-meta-item">
+      👁️ <strong>Lượt xem:</strong> <span id="page-view-count" class="med-badge">Đang tải...</span>
+    </span>
+    <span class="med-meta-item">
+      ⏱️ <strong>Thời gian đọc:</strong> <span id="reading-time" class="med-badge">Đang tính...</span>
+    </span>
   </div>
-  <div>
-    <div class="video-wrapper">
-      <iframe src="https://www.youtube.com/embed/ChYVGQU0oVw" title="Hệ thống máy hút áp lực âm - Phần 2" allowfullscreen></iframe>
-    </div>
-    <p class="video-caption">Video 2: Hướng dẫn thiết lập (<a href="https://www.youtube.com/watch?v=ChYVGQU0oVw" target="_blank" rel="noopener">Mở trên YouTube</a>)</p>
+
+  <h2>1. Thăm khám trước phẫu thuật</h2>
+  <div class="med-lead">
+    Đây là bước quan trọng giúp <strong>giảm thiểu nguy cơ biến chứng</strong> trong và sau phẫu thuật, đảm bảo cuộc mổ diễn ra an toàn và thuận lợi nhất cho người bệnh.
   </div>
-</div>
 
----
-
-## 2. Quy trình thực hiện và cơ chế hoạt động
-
-### Quy trình kỹ thuật
-1. Đặt miếng xốp chuyên dụng (gạc bọt) trực tiếp lên bề mặt vết thương.
-2. Bọc kín vùng vết thương bằng miếng dán màng phim trong suốt (*Opsite*).
-3. Kết nối hệ thống với máy hút áp lực âm thông qua dây dẫn kín.
-
-Khi vận hành, máy hút sẽ tạo ra **áp lực âm liên tục hoặc ngắt quãng** để hút sạch dịch tiết và vi khuẩn, đồng thời duy trì độ ẩm sinh lý lý tưởng giúp vết thương nhanh chóng khép miệng.
-
-### Các tác dụng sinh học chính
-- Cải thiện lưu lượng tưới máu cục bộ.
-- Kích thích tăng sinh mô hạt và tân tạo mạch máu.
-- Loại bỏ dịch tiết ứ đọng và giảm phù nề mô.
-- Hạn chế tối đa sự xâm nhập của vi khuẩn.
-
-<figure class="npwt-figure">
-  <img src="/assets/img/coche.png" alt="Cơ chế hoạt động của liệu pháp hút áp lực âm">
-  <figcaption>Hình 2: Cơ chế tác động của áp lực âm lên bề mặt và mô vết thương.</figcaption>
-</figure>
-
-### Video minh họa: Cơ chế hoạt động
-
-<div class="video-grid" style="max-width: 680px; margin-left: auto; margin-right: auto;">
-  <div>
-    <div class="video-wrapper">
-      <iframe src="https://www.youtube.com/embed/mm77mbiQPqk" title="Cơ chế hoạt động của liệu pháp hút áp lực âm" allowfullscreen></iframe>
+  <div class="med-card-grid">
+    <div class="med-card">
+      <h3>🩺 Đánh giá tiền mê</h3>
+      <p>Bác sĩ gây mê sẽ khám toàn diện chức năng các cơ quan và khả năng chịu đựng cuộc mổ; đồng thời phối hợp điều trị các bệnh lý nền (tim mạch, huyết áp, đái tháo đường, hô hấp, dinh dưỡng…), bổ sung xét nghiệm, dự trù máu và quyết định phương pháp gây mê, giảm đau sau mổ.</p>
     </div>
-    <p class="video-caption">Cơ chế hoạt động chi tiết (<a href="https://www.youtube.com/watch?v=mm77mbiQPqk" target="_blank" rel="noopener">Mở trên YouTube</a>)</p>
+    <div class="med-card">
+      <h3>📋 Thông tin người bệnh cần cung cấp</h3>
+      <p>Khai báo đầy đủ tiền sử dị ứng, hen suyễn, tăng huyết áp, đái tháo đường, các lần phẫu thuật trước đây và danh sách các loại thuốc đang sử dụng.</p>
+    </div>
+    <div class="med-card">
+      <h3>💬 Tư vấn &amp; Giải thích</h3>
+      <p>Bác sĩ và điều dưỡng sẽ giải thích rõ về phương pháp gây tê, gây mê, giảm đau sau mổ, những điểm cần phối hợp của người bệnh cũng như các nguy cơ có thể xảy ra.</p>
+    </div>
   </div>
-</div>
+
+  <hr>
+
+  <h2>2. Thủ tục pháp lý trước phẫu thuật</h2>
+  <p>Sau khi được cung cấp và giải thích đầy đủ thông tin về cuộc mổ, người bệnh sẽ ký <strong>cam kết chấp thuận</strong> cho bác sĩ thực hiện phẫu thuật điều trị theo kế hoạch.</p>
+  <div class="med-alert-info">
+    <strong>Lưu ý quan trọng:</strong> Tùy theo tính chất cuộc phẫu thuật, người bệnh có thể được yêu cầu ký thêm các thủ tục cần thiết bao gồm cả nghĩa vụ tài chính. Đối với người bệnh <strong>dưới 18 tuổi</strong>, phải có <strong>cha mẹ hoặc người giám hộ hợp pháp</strong> ký vào các cam kết chấp thuận nói trên.
+  </div>
+
+  <hr>
+
+  <h2>3. Chăm sóc da và dặn dò trước phẫu thuật</h2>
+  <ul class="med-checklist">
+    <li><strong>Giữ da sạch sẽ:</strong> Tắm rửa toàn thân trong vòng 24 giờ trước phẫu thuật (tốt nhất vào buổi sáng ngày mổ). Sử dụng xà phòng chứa <em>chlorhexidine gluconate (CHG) 2–4%</em> hoặc dung dịch sát khuẩn tương đương làm sạch vùng da dự kiến phẫu thuật; đảm bảo không để lại cặn xà phòng trên da.</li>
+    <li><strong>Không tự ý cạo lông vùng phẫu thuật:</strong> Nếu cần thiết, nhân viên y tế sẽ thực hiện bằng phương pháp an toàn.</li>
+    <li><strong>Tránh sản phẩm gây kích ứng:</strong> Không thoa kem dưỡng, dầu hoặc nước hoa lên vùng da sẽ phẫu thuật.</li>
+    <li><strong>Thay trang phục sạch sẽ:</strong> Mặc quần áo bệnh viện sạch theo hướng dẫn.</li>
+    <li><strong>Tháo bỏ vật dụng cá nhân:</strong> Tháo răng giả (nếu có), trang sức và các tư trang cá nhân trước khi vào phòng mổ.</li>
+    <li><strong>Kiểm tra vòng đeo tay:</strong> Xác nhận lại đầy đủ thông tin định danh trên vòng đeo tay của người bệnh.</li>
+  </ul>
+
+  <hr>
+
+  <h2>4. Chế độ dinh dưỡng trước phẫu thuật</h2>
+  <ul>
+    <li>Uống đủ nước và ăn thực phẩm giàu vitamin trong những ngày chuẩn bị để giúp da khỏe mạnh, hỗ trợ quá trình phục hồi sau mổ.</li>
+    <li><strong>Ngày trước phẫu thuật:</strong> Ăn thức ăn nhẹ, mềm và ít chất xơ.</li>
+  </ul>
+
+  <div class="med-alert-danger">
+    <strong>⛔ Quy tắc nhịn ăn uống trong ngày phẫu thuật:</strong>
+    <div class="med-fasting-grid">
+      <div class="med-fasting-box">
+        <span class="med-fasting-time">6 giờ</span>
+        <span>Nhịn ăn hoàn toàn trước phẫu thuật</span>
+      </div>
+      <div class="med-fasting-box">
+        <span class="med-fasting-time">2 giờ</span>
+        <span>Không uống chất lỏng trong suốt trước phẫu thuật</span>
+      </div>
+    </div>
+  </div>
 
 </div>
 
+<script>
+  (function () {
+    // 1. Tự động tính thời gian đọc (tốc độ trung bình 200 từ/phút)
+    const contentEl = document.getElementById('article-body');
+    const timeEl = document.getElementById('reading-time');
+    if (contentEl && timeEl) {
+      const text = contentEl.innerText || contentEl.textContent || '';
+      const words = text.trim().split(/\s+/).filter(Boolean).length;
+      const minutes = Math.max(1, Math.ceil(words / 200));
+      timeEl.textContent = `~${minutes} phút`;
+    }
+
+    // 2. Tự động đếm lượt xem riêng theo từng trang trên GitHub Pages
+    const viewEl = document.getElementById('page-view-count');
+    if (!viewEl) return;
+
+    const hostKey = window.location.hostname.replace(/[^a-z0-9]+/gi, '-').toLowerCase() || 'github-medical';
+    const pageKey = (window.location.pathname || 'home')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') || 'home';
+
+    const sessionFlag = 'viewed_' + pageKey;
+    const hasViewed = sessionStorage.getItem(sessionFlag);
+
+    const apiUrl = hasViewed
+      ? `https://api.counterapi.dev/v1/${hostKey}/${pageKey}`
+      : `https://api.counterapi.dev/v1/${hostKey}/${pageKey}/up`;
+
+    fetch(apiUrl)
+      .then((res) => res.json())
+      .then((data) => {
+        if (typeof data.count === 'number') {
+          viewEl.textContent = data.count.toLocaleString('vi-VN');
+          if (!hasViewed) sessionStorage.setItem(sessionFlag, '1');
+        } else {
+          viewEl.textContent = '1';
+        }
+      })
+      .catch(() => {
+        viewEl.textContent = '—';
+      });
+  })();
+</script>
 
