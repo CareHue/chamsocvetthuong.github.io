@@ -1,6 +1,6 @@
 ---
 layout: page
-title: "Liệu pháp hút áp lực âm"
+title: 
 ---
 
 <style>
