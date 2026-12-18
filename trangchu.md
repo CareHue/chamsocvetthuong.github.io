@@ -4,6 +4,9 @@ title: "Liệu pháp hút áp lực âm là gì?"
 ---
 
 <style>
+  html {
+    scroll-behavior: smooth;
+  }
   /* Thanh tiến trình đọc cố định trên cùng */
   #read-progress-bar {
     position: fixed;
@@ -20,6 +23,11 @@ title: "Liệu pháp hút áp lực âm là gì?"
     color: #24292e;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     font-size: 16px;
+    overflow-x: hidden;
+  }
+  .npwt-content h2,
+  .npwt-content h3 {
+    scroll-margin-top: 20px;
   }
   /* Thanh thông tin & Công cụ hỗ trợ đọc */
   .med-meta-bar {
@@ -27,74 +35,77 @@ title: "Liệu pháp hút áp lực âm là gì?"
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    padding: 10px 16px;
+    gap: 10px;
+    padding: 10px 14px;
     background-color: #f6f8fa;
     border: 1px solid #d0d7de;
-    border-radius: 6px;
-    margin-bottom: 20px;
-    font-size: 0.9rem;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 0.88rem;
     color: #57606a;
   }
   .med-meta-group {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px;
+    gap: 10px;
   }
   .med-meta-item {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
   .med-badge {
     background: #ddf4ff;
     color: #0969da;
     font-weight: 600;
-    padding: 2px 10px;
+    padding: 2px 9px;
     border-radius: 999px;
+    font-size: 0.85rem;
   }
   .reader-tools {
     display: flex;
     align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
+    gap: 8px;
   }
   .reader-tools button {
-    padding: 4px 10px;
+    min-height: 36px;
+    min-width: 40px;
+    padding: 5px 12px;
     border: 1px solid #d0d7de;
     background: #ffffff;
-    border-radius: 4px;
+    border-radius: 6px;
     cursor: pointer;
     font-weight: 600;
-    font-size: 0.84rem;
+    font-size: 0.85rem;
     color: #24292e;
+    -webkit-tap-highlight-color: transparent;
   }
-  .reader-tools button:hover {
+  .reader-tools button:active {
     background: #eaeef2;
   }
   /* Hộp giới thiệu nổi bật */
   .npwt-lead {
-    font-size: 1.05rem;
-    padding: 16px 20px;
+    font-size: 1.03rem;
+    padding: 14px 16px;
     background-color: #f0f7ff;
     border-left: 4px solid #0969da;
     border-radius: 6px;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
   }
-  /* Mục lục nhanh */
+  /* Mục lục nhanh (cuộn ngang mượt trên điện thoại) */
   .npwt-toc {
     background: #f6f8fa;
     border: 1px solid #d0d7de;
     border-radius: 8px;
-    padding: 12px 16px;
-    margin-bottom: 24px;
+    padding: 12px 14px;
+    margin-bottom: 22px;
   }
   .npwt-toc strong {
     display: block;
     margin-bottom: 8px;
     color: #24292e;
-    font-size: 0.95rem;
+    font-size: 0.93rem;
   }
   .npwt-toc-links {
     display: flex;
@@ -102,14 +113,17 @@ title: "Liệu pháp hút áp lực âm là gì?"
     gap: 8px;
   }
   .npwt-toc-links a {
-    padding: 4px 12px;
+    padding: 6px 13px;
     background: #ffffff;
     border: 1px solid #d0d7de;
     border-radius: 999px;
     color: #0969da;
     text-decoration: none;
     font-size: 0.86rem;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
   }
+  .npwt-toc-links a:active,
   .npwt-toc-links a:hover {
     background: #0969da;
     color: #ffffff;
@@ -119,8 +133,8 @@ title: "Liệu pháp hút áp lực âm là gì?"
   .npwt-card-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 14px;
-    margin: 18px 0 24px;
+    gap: 12px;
+    margin: 16px 0 22px;
   }
   .npwt-card {
     padding: 14px 16px;
@@ -138,7 +152,7 @@ title: "Liệu pháp hút áp lực âm là gì?"
   .npwt-steps {
     list-style: none;
     padding-left: 0;
-    margin: 16px 0;
+    margin: 14px 0;
   }
   .npwt-steps li {
     display: flex;
@@ -151,8 +165,8 @@ title: "Liệu pháp hút áp lực âm là gì?"
     margin-bottom: 10px;
   }
   .step-badge {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     background: #0969da;
     color: #ffffff;
@@ -160,23 +174,27 @@ title: "Liệu pháp hút áp lực âm là gì?"
     align-items: center;
     justify-content: center;
     font-weight: 700;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     flex-shrink: 0;
     margin-top: 2px;
   }
   /* Hộp tác dụng sinh học */
   .npwt-effect-box {
-    padding: 16px 20px;
+    padding: 14px 16px;
     background: #dafbe1;
     border-left: 4px solid #1a7f37;
     border-radius: 6px;
-    margin: 18px 0;
+    margin: 16px 0;
+  }
+  .npwt-effect-box ul {
+    padding-left: 20px;
+    margin-bottom: 0;
   }
   /* Hình ảnh có tính năng phóng to (Lightbox) */
   .npwt-figure {
     text-align: center;
-    margin: 24px auto;
-    padding: 12px;
+    margin: 20px auto;
+    padding: 10px;
     border: 1px solid #d0d7de;
     border-radius: 8px;
     background: #fafbfc;
@@ -189,14 +207,10 @@ title: "Liệu pháp hút áp lực âm là gì?"
     display: block;
     margin: 0 auto;
     cursor: zoom-in;
-    transition: transform 0.2s;
-  }
-  .npwt-figure img:hover {
-    transform: scale(1.01);
   }
   .npwt-figure figcaption {
-    margin-top: 10px;
-    font-size: 0.9rem;
+    margin-top: 8px;
+    font-size: 0.88rem;
     color: #57606a;
     font-style: italic;
   }
@@ -210,8 +224,8 @@ title: "Liệu pháp hút áp lực âm là gì?"
   .video-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-    margin: 16px 0 28px;
+    gap: 18px;
+    margin: 14px 0 24px;
   }
   .video-wrapper {
     position: relative;
@@ -231,7 +245,7 @@ title: "Liệu pháp hút áp lực âm là gì?"
   }
   .video-caption {
     margin-top: 8px;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     text-align: center;
     color: #57606a;
   }
@@ -240,47 +254,99 @@ title: "Liệu pháp hút áp lực âm là gì?"
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.85);
+    background: rgba(0, 0, 0, 0.92);
     z-index: 10000;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 12px;
   }
   #img-lightbox img {
-    max-width: 95%;
-    max-height: 90vh;
-    border-radius: 8px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    max-width: 100%;
+    max-height: 85vh;
+    border-radius: 6px;
   }
   #lightbox-close {
     position: fixed;
-    top: 18px;
-    right: 24px;
-    background: transparent;
+    top: 12px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
     border: none;
     color: #ffffff;
-    font-size: 2.2rem;
+    font-size: 1.8rem;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     line-height: 1;
   }
-  /* Nút cuộn lên đầu trang */
+  /* Nút cuộn lên đầu trang (vừa ngón tay) */
   #back-to-top {
     position: fixed;
-    bottom: 24px;
-    right: 24px;
-    width: 42px;
-    height: 42px;
+    bottom: 20px;
+    right: 16px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
     border: none;
     background: #0969da;
     color: #ffffff;
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     cursor: pointer;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
     display: none;
     z-index: 999;
+    -webkit-tap-highlight-color: transparent;
   }
-  #back-to-top:hover { background: #0550ae; }
+  #back-to-top:active { background: #0550ae; }
+
+  /* Tối ưu riêng cho màn hình điện thoại (<= 600px) */
+  @media (max-width: 600px) {
+    .npwt-content {
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+    .med-meta-bar {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 10px 12px;
+    }
+    .reader-tools {
+      width: 100%;
+      justify-content: flex-start;
+      border-top: 1px solid #d0d7de;
+      padding-top: 8px;
+    }
+    .npwt-toc-links {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+    }
+    .npwt-toc-links::-webkit-scrollbar {
+      display: none;
+    }
+    .npwt-card-grid,
+    .video-grid {
+      grid-template-columns: 1fr;
+    }
+    .npwt-figure {
+      padding: 8px;
+      margin: 16px 0;
+    }
+    .npwt-steps li {
+      padding: 11px 12px;
+    }
+    .npwt-content h2 {
+      font-size: 1.28rem;
+    }
+    .npwt-content h3 {
+      font-size: 1.08rem;
+    }
+  }
+
   /* Tối ưu khi bấm In / Lưu PDF */
   @media print {
     #read-progress-bar, #back-to-top, .reader-tools, .npwt-toc, .zoom-hint, .video-wrapper {
@@ -304,13 +370,13 @@ title: "Liệu pháp hút áp lực âm là gì?"
   <div class="med-meta-bar">
     <div class="med-meta-group">
       <span class="med-meta-item">
-        👁️ <strong>Lượt xem:</strong> <span id="page-view-count" class="med-badge">Đang tải...</span>
+        👁️ <strong>Xem:</strong> <span id="page-view-count" class="med-badge">...</span>
       </span>
       <span class="med-meta-item">
-        📖 <strong>Lượt đọc:</strong> <span id="page-read-count" class="med-badge">Đang tải...</span>
+        📖 <strong>Đọc:</strong> <span id="page-read-count" class="med-badge">...</span>
       </span>
       <span class="med-meta-item">
-        ⏱️ <strong>Thời gian đọc:</strong> <span id="reading-time" class="med-badge">Đang tính...</span>
+        ⏱️ <span id="reading-time" class="med-badge">...</span>
       </span>
     </div>
     <div class="reader-tools" aria-label="Công cụ hỗ trợ đọc">
@@ -325,15 +391,15 @@ title: "Liệu pháp hút áp lực âm là gì?"
     <strong>Liệu pháp hút áp lực âm (NPWT)</strong> là phương pháp điều trị vết thương tiên tiến, sử dụng áp suất âm để tạo môi trường thuận lợi cho quá trình hồi phục mô.
   </div>
 
-  <!-- Mục lục điều hướng nhanh -->
+  <!-- Mục lục điều hướng nhanh (vuốt ngang trên điện thoại) -->
   <nav class="npwt-toc" aria-label="Mục lục nhanh">
-    <strong>📌 Đi nhanh đến nội dung:</strong>
+    <strong>📌 Đi nhanh đến nội dung (vuốt ngang →):</strong>
     <div class="npwt-toc-links">
-      <a href="#loi-ich">1. Lợi ích nổi bật</a>
-      <a href="#video-may">Video hệ thống máy</a>
-      <a href="#quy-trinh">2. Quy trình thực hiện</a>
-      <a href="#co-che">3. Cơ chế &amp; Tác dụng</a>
-      <a href="#video-co-che">Video cơ chế hoạt động</a>
+      <a href="#loi-ich">1. Lợi ích</a>
+      <a href="#video-may">Video máy hút</a>
+      <a href="#quy-trinh">2. Quy trình</a>
+      <a href="#co-che">3. Cơ chế</a>
+      <a href="#video-co-che">Video cơ chế</a>
     </div>
   </nav>
 
@@ -361,7 +427,7 @@ title: "Liệu pháp hút áp lực âm là gì?"
 
   <figure class="npwt-figure">
     <img src="{{ '/assets/img/hethongmay.png' | relative_url }}" alt="Hệ thống máy hút áp lực âm" class="zoomable-img">
-    <figcaption>Hình 1: Cấu tạo hệ thống máy hút áp lực âm trong điều trị vết thương. <span class="zoom-hint">(Bấm vào ảnh để phóng to)</span></figcaption>
+    <figcaption>Hình 1: Cấu tạo hệ thống máy hút áp lực âm trong điều trị vết thương. <span class="zoom-hint">(Chạm vào ảnh để phóng to)</span></figcaption>
   </figure>
 
   <h3 id="video-may">Video minh họa: Hệ thống máy hút áp lực âm</h3>
@@ -403,7 +469,7 @@ title: "Liệu pháp hút áp lực âm là gì?"
   <h2 id="co-che">3. Cơ chế hoạt động và tác dụng chính</h2>
   <div class="npwt-effect-box">
     <p style="margin-top: 0;"><strong>✅ Các tác dụng sinh học chính của liệu pháp:</strong></p>
-    <ul style="margin-bottom: 0;">
+    <ul>
       <li>Cải thiện lưu lượng tưới máu cục bộ.</li>
       <li>Tăng sinh mô hạt và tăng tân tạo mạch máu.</li>
       <li>Loại bỏ dịch tiết ứ đọng và giảm phù nề.</li>
@@ -413,7 +479,7 @@ title: "Liệu pháp hút áp lực âm là gì?"
 
   <figure class="npwt-figure">
     <img src="{{ '/assets/img/coche.png' | relative_url }}" alt="Cơ chế hoạt động của liệu pháp hút áp lực âm" class="zoomable-img">
-    <figcaption>Hình 2: Cơ chế hoạt động của liệu pháp hút áp lực âm lên bề mặt và mô vết thương. <span class="zoom-hint">(Bấm vào ảnh để phóng to)</span></figcaption>
+    <figcaption>Hình 2: Cơ chế hoạt động của liệu pháp hút áp lực âm lên bề mặt và mô vết thương. <span class="zoom-hint">(Chạm vào ảnh để phóng to)</span></figcaption>
   </figure>
 
   <h3 id="video-co-che">Video minh họa: Cơ chế hoạt động</h3>
@@ -433,7 +499,7 @@ title: "Liệu pháp hút áp lực âm là gì?"
     const contentEl = document.getElementById('article-body');
 
     // 1. Điều chỉnh cỡ chữ (A- / A+) & Nút In
-    let currentSize = 16;
+    let currentSize = window.innerWidth <= 600 ? 15.5 : 16;
     const decBtn = document.getElementById('font-dec');
     const incBtn = document.getElementById('font-inc');
     const printBtn = document.getElementById('print-btn');
@@ -456,7 +522,7 @@ title: "Liệu pháp hút áp lực âm là gì?"
       printBtn.addEventListener('click', () => window.print());
     }
 
-    // 2. Phóng to ảnh khi bấm vào (Lightbox)
+    // 2. Phóng to ảnh khi chạm/bấm vào (Lightbox)
     const lightbox = document.getElementById('img-lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxClose = document.getElementById('lightbox-close');
@@ -493,7 +559,7 @@ title: "Liệu pháp hút áp lực âm là gì?"
         progressBar.style.width = Math.min(100, (scrollTop / docHeight) * 100) + '%';
       }
       if (backToTop) {
-        backToTop.style.display = scrollTop > 350 ? 'block' : 'none';
+        backToTop.style.display = scrollTop > 300 ? 'block' : 'none';
       }
     }, { passive: true });
 
