@@ -1,340 +1,484 @@
 ---
 layout: page
-title: "Liệu pháp hút áp lực âm"
+title: "Chăm sóc trước phẫu thuật"
 ---
 
 <style>
-  .npwt-content {
-    line-height: 1.7;
-    color: #2c3e50;
+  html {
+    scroll-behavior: smooth;
   }
-  /* Thanh thông tin & Bộ đếm lượt đọc */
-  .npwt-meta-bar {
+  /* Thanh tiến trình đọc cố định trên cùng */
+  #read-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: linear-gradient(90deg, #0969da, #2da44e);
+    z-index: 9999;
+    transition: width 0.1s ease-out;
+  }
+  .preop-content {
+    line-height: 1.7;
+    color: #24292e;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    overflow-x: hidden;
+  }
+  .preop-content h2,
+  .preop-content h3 {
+    scroll-margin-top: 20px;
+  }
+  /* Thanh thông tin & Công cụ hỗ trợ đọc */
+  .med-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background-color: #f6f8fa;
+    border: 1px solid #d0d7de;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 0.88rem;
+    color: #57606a;
+  }
+  .med-meta-group {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 16px;
-    padding: 10px 16px;
-    background-color: #f8f9fa;
-    border: 1px solid #e9ecef;
-    border-radius: 6px;
-    margin-bottom: 24px;
-    font-size: 0.92rem;
-    color: #495057;
+    gap: 10px;
   }
-  .npwt-meta-item {
+  .med-meta-item {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
-  .npwt-view-badge {
-    background: #e7f1ff;
-    color: #0056b3;
+  .med-badge {
+    background: #ddf4ff;
+    color: #0969da;
     font-weight: 600;
-    padding: 2px 10px;
+    padding: 2px 9px;
     border-radius: 999px;
+    font-size: 0.85rem;
   }
-  /* Hộp điểm nhấn */
-  .npwt-alert {
-    padding: 16px 20px;
+  .reader-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .reader-tools button {
+    min-height: 36px;
+    min-width: 40px;
+    padding: 5px 12px;
+    border: 1px solid #d0d7de;
+    background: #ffffff;
     border-radius: 6px;
-    margin: 20px 0;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #24292e;
+    -webkit-tap-highlight-color: transparent;
   }
-  .npwt-alert-info {
+  .reader-tools button:active { background: #eaeef2; }
+
+  /* Hộp giới thiệu */
+  .preop-lead {
+    font-size: 1.03rem;
+    padding: 14px 16px;
     background-color: #f0f7ff;
-    border-left: 4px solid #0066cc;
-  }
-  .npwt-alert-warning {
-    background-color: #fff8e6;
-    border-left: 4px solid #f0ad4e;
-  }
-  /* Lưới 2 cột Chỉ định / Chống chỉ định */
-  .npwt-two-col {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-    margin: 24px 0;
-  }
-  .npwt-card {
-    padding: 20px;
-    border-radius: 8px;
-    border: 1px solid #e9ecef;
-    background: #fff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  }
-  .npwt-card-yes {
-    border-top: 4px solid #28a745;
-  }
-  .npwt-card-no {
-    border-top: 4px solid #dc3545;
-  }
-  .npwt-card h3 {
-    margin-top: 0;
-    font-size: 1.15rem;
-  }
-  /* Lưới hình ảnh & cảnh báo */
-  .npwt-grid-2 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 18px;
-    margin: 20px 0;
-  }
-  .npwt-grid-3 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
-    margin: 16px 0 24px;
-  }
-  .npwt-figure {
-    text-align: center;
-    margin: 12px 0;
-    background: #fff;
-    padding: 10px;
-    border: 1px solid #eee;
-    border-radius: 8px;
-  }
-  .npwt-figure img {
-    max-width: 100%;
-    height: auto;
+    border-left: 4px solid #0969da;
     border-radius: 6px;
+    margin-bottom: 18px;
   }
-  .npwt-figure figcaption {
-    margin-top: 8px;
-    font-size: 0.9rem;
-    color: #555;
-    font-weight: 500;
-  }
-  .npwt-fig-ok {
-    border-color: #c3e6cb;
-    background-color: #f4fbf5;
-  }
-  .npwt-fig-err {
-    border-color: #f5c6cb;
-    background-color: #fdf4f5;
-  }
-  /* Video responsive */
-  .video-wrapper {
-    position: relative;
-    padding-bottom: 56.25%;
-    height: 0;
-    overflow: hidden;
+
+  /* Mục lục nhanh (cuộn ngang trên điện thoại) */
+  .preop-toc {
+    background: #f6f8fa;
+    border: 1px solid #d0d7de;
     border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    background: #000;
-    max-width: 720px;
-    margin: 20px auto 8px;
+    padding: 12px 14px;
+    margin-bottom: 22px;
   }
-  .video-wrapper iframe {
+  .preop-toc strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #24292e;
+    font-size: 0.93rem;
+  }
+  .preop-toc-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .preop-toc-links a {
+    padding: 6px 13px;
+    background: #ffffff;
+    border: 1px solid #d0d7de;
+    border-radius: 999px;
+    color: #0969da;
+    text-decoration: none;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .preop-toc-links a:active,
+  .preop-toc-links a:hover {
+    background: #0969da;
+    color: #ffffff;
+    border-color: #0969da;
+  }
+
+  /* Lưới thẻ */
+  .preop-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .preop-card {
+    padding: 15px 16px;
+    border: 1px solid #d0d7de;
+    border-top: 3px solid #0969da;
+    border-radius: 8px;
+    background: #ffffff;
+  }
+  .preop-card h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+    color: #0969da;
+  }
+  .preop-card p {
+    margin-bottom: 0;
+  }
+
+  /* Checklist chăm sóc da */
+  .preop-checklist {
+    list-style: none;
+    padding-left: 0;
+    margin: 14px 0;
+  }
+  .preop-checklist li {
+    position: relative;
+    padding: 10px 14px 10px 38px;
+    border: 1px solid #d0d7de;
+    border-radius: 8px;
+    background: #ffffff;
+    margin-bottom: 10px;
+  }
+  .preop-checklist li::before {
+    content: "✔";
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
+    left: 14px;
+    top: 10px;
+    color: #1a7f37;
+    font-weight: bold;
   }
-  .video-caption {
+
+  /* Hộp cảnh báo & Quy tắc nhịn ăn */
+  .preop-alert-warning {
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin: 16px 0;
+    background-color: #fff8c5;
+    border-left: 4px solid #d4a72c;
+  }
+  .preop-alert-danger {
+    padding: 16px 18px;
+    border-radius: 8px;
+    margin: 18px 0;
+    background-color: #ffebe9;
+    border-left: 4px solid #cf222e;
+  }
+  .fasting-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .fasting-box {
     text-align: center;
-    font-size: 0.92rem;
-    color: #555;
-    margin-bottom: 24px;
+    padding: 14px 12px;
+    background: #ffffff;
+    border: 1px solid #ff8182;
+    border-radius: 8px;
+  }
+  .fasting-time {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #cf222e;
+    display: block;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  /* Nút cuộn lên đầu trang */
+  #back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 16px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+    background: #0969da;
+    color: #ffffff;
+    font-size: 1.25rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    display: none;
+    z-index: 999;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Tối ưu riêng cho màn hình điện thoại (<= 600px) */
+  @media (max-width: 600px) {
+    .preop-content { font-size: 15.5px; line-height: 1.65; }
+    .med-meta-bar { flex-direction: column; align-items: flex-start; padding: 10px 12px; }
+    .reader-tools { width: 100%; border-top: 1px solid #d0d7de; padding-top: 8px; }
+    .preop-toc-links { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+    .preop-toc-links::-webkit-scrollbar { display: none; }
+    .preop-card-grid, .fasting-grid { grid-template-columns: 1fr; }
+    .preop-content h2 { font-size: 1.25rem; }
+  }
+
+  @media print {
+    #read-progress-bar, #back-to-top, .reader-tools, .preop-toc {
+      display: none !important;
+    }
   }
 </style>
 
-<div class="npwt-content" markdown="1">
+<div id="read-progress-bar"></div>
+<button id="back-to-top" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
 
-<!-- Thanh thông tin & Bộ đếm lượt đọc -->
-<div class="npwt-meta-bar">
-  <span class="npwt-meta-item">
-    👁️ <strong>Lượt đọc:</strong> <span id="page-view-count" class="npwt-view-badge">Đang tải...</span>
-  </span>
-  <span class="npwt-meta-item">
-    ⏱️ <strong>Thời gian đọc:</strong> ~4 phút
-  </span>
-</div>
+<div class="preop-content" id="article-body">
 
-## 1. Lợi ích của liệu pháp hút áp lực âm
-
-Liệu pháp hút áp lực âm mang lại nhiều lợi ích quan trọng trong điều trị vết thương:
-
-- **Kiểm soát nhiễm trùng:** Loại bỏ dịch tiết và mủ ứ đọng hiệu quả.
-- **Thúc đẩy tái tạo mô:** Duy trì môi trường ẩm tối ưu giúp vết thương mau lành.
-- **Tăng cường tuần hoàn:** Cải thiện lưu thông máu đến vùng tổn thương.
-- **Giảm khó chịu:** Hạn chế sưng nề, giảm viêm và giảm đau cho người bệnh.
-- **Thu gọn vết thương:** Hỗ trợ kéo mép và thu nhỏ kích thước ổ tổn thương.
-- **Tiện lợi chăm sóc:** Giảm tần suất thay băng (chỉ cần mỗi **48 – 72 giờ**).
-- **Tối ưu chi phí:** Rút ngắn thời gian nằm viện.
-
----
-
-## 2. Đối tượng phù hợp & Chống chỉ định
-
-<div class="npwt-two-col">
-  <div class="npwt-card npwt-card-yes" markdown="1">
-
-### Đối tượng phù hợp
-- **Vết loét mạn tính:** Loét do tỳ đè, loét bàn chân đái tháo đường, loét do suy tĩnh mạch.
-- **Vết thương cấp tính:** Vết thương phẫu thuật, chấn thương, bỏng.
-- Vết thương nhiễm trùng đã được kiểm soát.
-- Vết thương hở lớn cần hỗ trợ liền da nhanh hơn.
-
+  <!-- Thanh thông tin: Lượt xem, Lượt đọc, Thời gian đọc & Công cụ -->
+  <div class="med-meta-bar">
+    <div class="med-meta-group">
+      <span class="med-meta-item">
+        👁️ <strong>Xem:</strong> <span id="page-view-count" class="med-badge">...</span>
+      </span>
+      <span class="med-meta-item">
+        📖 <strong>Đọc:</strong> <span id="page-read-count" class="med-badge">...</span>
+      </span>
+      <span class="med-meta-item">
+        ⏱️ <span id="reading-time" class="med-badge">...</span>
+      </span>
+    </div>
+    <div class="reader-tools" aria-label="Công cụ hỗ trợ đọc">
+      <button type="button" id="font-dec" title="Giảm cỡ chữ">A-</button>
+      <button type="button" id="font-inc" title="Tăng cỡ chữ">A+</button>
+      <button type="button" id="print-btn" title="In hoặc lưu thành PDF">🖨️ In</button>
+    </div>
   </div>
-  <div class="npwt-card npwt-card-no" markdown="1">
 
-### Khi nào không nên áp dụng?
-- Vết thương có mô hoại tử khô hoặc hoại tử nặng.
-- Nhiễm trùng chưa được kiểm soát hoặc có nguy cơ lan rộng.
-- Vết thương gần mạch máu lớn hoặc cơ quan nội tạng có nguy cơ chảy máu nhiều.
-- Người bệnh quá yếu, suy kiệt hoặc có chống chỉ định từ bác sĩ.
+  <!-- Mục lục điều hướng nhanh -->
+  <nav class="preop-toc" aria-label="Mục lục nhanh">
+    <strong>📌 Đi nhanh đến nội dung (vuốt ngang →):</strong>
+    <div class="preop-toc-links">
+      <a href="#tham-kham">1. Thăm khám</a>
+      <a href="#phap-ly">2. Thủ tục pháp lý</a>
+      <a href="#cham-soc-da">3. Chăm sóc da</a>
+      <a href="#dinh-duong">4. Dinh dưỡng &amp; Nhịn ăn</a>
+    </div>
+  </nav>
 
+  <!-- 1. Thăm khám trước phẫu thuật -->
+  <h2 id="tham-kham">1. Thăm khám trước phẫu thuật</h2>
+  <div class="preop-lead">
+    Đây là bước quan trọng giúp <strong>giảm thiểu nguy cơ biến chứng</strong> trong và sau phẫu thuật, đảm bảo cuộc mổ diễn ra an toàn và thuận lợi nhất cho người bệnh.
   </div>
-</div>
 
----
+  <div class="preop-card-grid">
+    <div class="preop-card">
+      <h3>🩺 Khám tiền mê</h3>
+      <p>Bác sĩ gây mê đánh giá toàn diện chức năng các cơ quan và khả năng chịu đựng cuộc phẫu thuật; đồng thời kết hợp điều trị các bệnh lý phối hợp (tim mạch, huyết áp, đái tháo đường, hô hấp, dinh dưỡng…), bổ sung xét nghiệm, dự trù máu, quyết định phương pháp gây mê và giảm đau sau mổ.</p>
+    </div>
+    <div class="preop-card">
+      <h3>📋 Thông tin cần cung cấp</h3>
+      <p>Người bệnh cần cung cấp đầy đủ thông tin về bệnh kèm theo như tiền sử dị ứng, hen suyễn, tăng huyết áp, đái tháo đường, tiền sử phẫu thuật trước đây và các thuốc đang sử dụng.</p>
+    </div>
+    <div class="preop-card">
+      <h3>💬 Giải thích &amp; Tư vấn</h3>
+      <p>Nhân viên y tế (bác sĩ, điều dưỡng...) giải thích về phương pháp gây tê, gây mê, giảm đau sẽ áp dụng, các điểm cần phối hợp của người bệnh cũng như các nguy cơ có thể xảy ra.</p>
+    </div>
+  </div>
 
-## 3. Quy trình thực hiện liệu pháp hút áp lực âm
+  <hr>
 
-1. **Làm sạch vết thương:** Bác sĩ hoặc điều dưỡng rửa sạch vết thương bằng dung dịch sát khuẩn để chuẩn bị tốt nền vết thương.
-2. **Đặt băng gạc chuyên dụng:** Cắt miếng xốp vừa với kích thước, hình dạng vết thương và phủ đều lên bề mặt tổn thương.
-3. **Bọc kín vết thương:** Dán màng bao phim phủ lên miếng xốp sao cho bờ miếng dán cách mép vết thương khoảng **3 – 5 cm** để đảm bảo kín khí khi tạo chân không.
-4. **Gắn hệ thống hút:** Đục lỗ trên màng bao phim, gắn đầu hút và cố định lại bằng màng phim. Nối ống dẫn từ đầu hút vào bình chứa dịch trên máy, bật máy hút kiểm tra lực hút.
-5. **Theo dõi và thay băng:** Thay băng theo đúng chỉ định của bác sĩ, thông thường từ **2 – 3 ngày/lần**.
+  <!-- 2. Thủ tục pháp lý -->
+  <h2 id="phap-ly">2. Thủ tục pháp lý trước phẫu thuật</h2>
+  <p>Sau khi được cung cấp đầy đủ thông tin về phẫu thuật, người bệnh sẽ <strong>ký cam kết chấp thuận</strong> cho bác sĩ thực hiện phẫu thuật điều trị theo kế hoạch.</p>
+  <div class="preop-alert-warning">
+    <strong>⚠️ Lưu ý:</strong> Tùy vào tính chất phẫu thuật, người bệnh có thể được yêu cầu ký cam kết và hoàn tất thủ tục cần thiết bao gồm cả nghĩa vụ tài chính. Người <strong>dưới 18 tuổi</strong> phải có <strong>cha mẹ hoặc người giám hộ</strong> ký vào các cam kết chấp thuận nói trên.
+  </div>
 
-<div class="video-wrapper">
-  <iframe src="https://www.youtube.com/embed/MnOBIX7KHec" title="Quy trình của liệu pháp hút áp lực âm" allowfullscreen></iframe>
-</div>
-<p class="video-caption">Video hướng dẫn quy trình thực hiện (<a href="https://www.youtube.com/watch?v=MnOBIX7KHec" target="_blank" rel="noopener">Mở trên YouTube</a>)</p>
+  <hr>
 
----
+  <!-- 3. Chăm sóc da và dặn dò -->
+  <h2 id="cham-soc-da">3. Chăm sóc da và dặn dò trước phẫu thuật</h2>
+  <ul class="preop-checklist">
+    <li><strong>Giữ da sạch sẽ:</strong> Nên tắm rửa toàn thân trong vòng 24 giờ trước phẫu thuật (tốt nhất vào buổi sáng ngày phẫu thuật). Sử dụng xà phòng chứa <em>chlorhexidine gluconate (CHG) 2–4%</em> hoặc dung dịch sát khuẩn tương đương để làm sạch vùng da cần phẫu thuật; đảm bảo không để lại cặn xà phòng trên da.</li>
+    <li><strong>Không tự ý cạo lông vùng phẫu thuật:</strong> Nếu cần, nhân viên y tế sẽ thực hiện bằng phương pháp an toàn.</li>
+    <li><strong>Tránh dùng sản phẩm gây kích ứng:</strong> Không sử dụng kem dưỡng, dầu hoặc nước hoa trên vùng da sẽ phẫu thuật.</li>
+    <li><strong>Thay quần áo sạch sẽ</strong> theo hướng dẫn của bệnh viện.</li>
+    <li><strong>Tháo bỏ vật dụng cá nhân:</strong> Trước khi phẫu thuật, cần tháo răng giả (nếu có) và các tư trang cá nhân.</li>
+    <li><strong>Kiểm tra vòng đeo tay thông tin</strong> của người bệnh để đảm bảo chính xác.</li>
+  </ul>
 
-## 4. Phương pháp chăm sóc hệ thống hút áp lực âm
+  <hr>
 
-- **Kiểm tra hàng ngày:** Đảm bảo máy hoạt động ổn định, không rò rỉ khí hay tắc nghẽn đường ống.
-- **Giữ kín băng dán:** Đảm bảo màng dán luôn kín để duy trì áp lực âm liên tục.
-- **Theo dõi dịch hút:** Báo ngay cho nhân viên y tế nếu dịch hút thay đổi đột ngột về màu sắc, mùi hoặc số lượng.
-- **Vệ sinh máy đúng cách:** Lau bề mặt ngoài của máy bằng khăn mềm thấm dung dịch sát khuẩn, tuyệt đối tránh để nước thấm vào bên trong máy.
-- **Bảo quản ống dẫn:** Kiểm tra ống hút thường xuyên để tránh gập ống, tắc nghẽn hoặc tích tụ dịch.
-- **Khi tắm rửa:** Tránh làm ướt hệ thống; nên dùng túi bảo vệ chuyên dụng hoặc làm theo hướng dẫn của nhân viên y tế.
+  <!-- 4. Chế độ dinh dưỡng -->
+  <h2 id="dinh-duong">4. Chế độ dinh dưỡng trước phẫu thuật</h2>
+  <ul>
+    <li>Uống đủ nước, ăn thực phẩm giàu vitamin để giúp da khỏe mạnh và hỗ trợ quá trình phục hồi.</li>
+    <li><strong>Ngày trước phẫu thuật:</strong> Cho ăn thức ăn nhẹ, mềm, ít chất xơ.</li>
+  </ul>
 
-<div class="npwt-grid-2">
-  <figure class="npwt-figure npwt-fig-ok">
-    <img src="/assets/img/datmaydung.png" alt="Cách đặt máy hút áp lực âm đúng">
-    <figcaption>Cách đặt máy đúng</figcaption>
-  </figure>
-  <figure class="npwt-figure npwt-fig-err">
-    <img src="/assets/img/datmaysai.png" alt="Cách đặt máy hút áp lực âm sai">
-    <figcaption>Cách đặt máy sai</figcaption>
-  </figure>
-</div>
-
----
-
-## 5. Nhận biết hệ thống cảnh báo trên máy
-
-Hệ thống cảnh báo là bộ phận quan trọng giúp đảm bảo an toàn và hiệu quả suốt quá trình điều trị.
-
-<figure class="npwt-figure" style="max-width: 600px; margin: 20px auto;">
-  <img src="/assets/img/manhinh.png" alt="Màn hình của máy hút áp lực âm">
-  <figcaption>Giao diện màn hình hiển thị của máy hút áp lực âm</figcaption>
-</figure>
-
-### Cảnh báo đầy bình chứa dịch
-Khi bình chứa dịch đã đầy, cần tiến hành thay thế hoặc xử lý dịch theo hướng dẫn của nhân viên y tế.
-
-<figure class="npwt-figure" style="max-width: 340px;">
-  <img src="/assets/img/tuiday.png" alt="Cảnh báo đầy bình chứa dịch">
-  <figcaption>Cảnh báo đầy bình chứa dịch</figcaption>
-</figure>
-
-### Cảnh báo lỗi hệ thống (chưa đóng / bị khóa / bị rò rỉ)
-<div class="npwt-grid-3">
-  <figure class="npwt-figure">
-    <img src="/assets/img/chuadong.png" alt="Cảnh báo hệ thống chưa đóng">
-    <figcaption>Hệ thống chưa đóng</figcaption>
-  </figure>
-  <figure class="npwt-figure">
-    <img src="/assets/img/bikhoa.png" alt="Cảnh báo hệ thống bị khóa">
-    <figcaption>Hệ thống bị khóa</figcaption>
-  </figure>
-  <figure class="npwt-figure">
-    <img src="/assets/img/rori.png" alt="Cảnh báo hệ thống bị rò rỉ">
-    <figcaption>Hệ thống bị rò rỉ</figcaption>
-  </figure>
-</div>
-
-### Cảnh báo lỗi nguồn điện
-Kiểm tra lại dây cắm điện hoặc dung lượng pin để đảm bảo máy luôn vận hành liên tục.
-<div class="npwt-grid-2" style="max-width: 600px;">
-  <figure class="npwt-figure">
-    <img src="/assets/img/pinyeu.png" alt="Cảnh báo pin yếu">
-    <figcaption>Cảnh báo pin yếu</figcaption>
-  </figure>
-  <figure class="npwt-figure">
-    <img src="/assets/img/hetpin.png" alt="Cảnh báo hết pin">
-    <figcaption>Cảnh báo hết pin</figcaption>
-  </figure>
-</div>
-
-### Các cảnh báo khác
-Nếu máy phát tín hiệu bất thường mà bạn không xác định được nguyên nhân, hãy liên hệ ngay với nhân viên y tế để được hỗ trợ.
-<div class="npwt-grid-2" style="max-width: 600px;">
-  <figure class="npwt-figure">
-    <img src="/assets/img/treomay.png" alt="Cảnh báo treo máy">
-    <figcaption>Cảnh báo treo máy</figcaption>
-  </figure>
-  <figure class="npwt-figure">
-    <img src="/assets/img/loitrongmay.png" alt="Cảnh báo lỗi bên trong máy">
-    <figcaption>Lỗi bên trong máy</figcaption>
-  </figure>
-</div>
-
----
-
-## 6. Những lưu ý quan trọng khi điều trị
-
-<div class="npwt-alert npwt-alert-warning" markdown="1">
-- Tuân thủ chặt chẽ hướng dẫn của nhân viên y tế về lịch thay băng và cách chăm sóc vết thương.
-- Theo dõi sát và báo ngay nếu xuất hiện dấu hiệu bất thường: **đau nhiều, chảy máu, sưng đỏ hoặc có mùi hôi từ vết thương**.
-- **Không tự ý tháo băng hoặc tắt máy hút** nếu chưa có chỉ định của bác sĩ.
-- Duy trì chế độ dinh dưỡng đầy đủ, vận động nhẹ nhàng và giữ tinh thần lạc quan để thúc đẩy quá trình hồi phục.
-</div>
+  <div class="preop-alert-danger">
+    <strong>⛔ Quy tắc nhịn ăn uống trong ngày phẫu thuật:</strong>
+    <div class="fasting-grid">
+      <div class="fasting-box">
+        <span class="fasting-time">6 giờ</span>
+        <span>Nhịn ăn hoàn toàn trước phẫu thuật</span>
+      </div>
+      <div class="fasting-box">
+        <span class="fasting-time">2 giờ</span>
+        <span>Không uống các chất lỏng trong suốt trước phẫu thuật</span>
+      </div>
+    </div>
+  </div>
 
 </div>
 
-<!-- Script tự động đếm lượt đọc (Hoạt động trên mọi web tĩnh / GitHub Pages) -->
 <script>
   (function () {
-    const viewEl = document.getElementById('page-view-count');
-    if (!viewEl) return;
+    const contentEl = document.getElementById('article-body');
 
-    // Tạo khóa định danh duy nhất theo đường dẫn trang hiện tại
-    const namespace = 'npwt-medical-guide';
+    // 1. Điều chỉnh cỡ chữ (A- / A+) & Nút In
+    let currentSize = window.innerWidth <= 600 ? 15.5 : 16;
+    const decBtn = document.getElementById('font-dec');
+    const incBtn = document.getElementById('font-inc');
+    const printBtn = document.getElementById('print-btn');
+
+    if (decBtn && incBtn && contentEl) {
+      decBtn.addEventListener('click', () => {
+        if (currentSize > 13) {
+          currentSize -= 1;
+          contentEl.style.fontSize = currentSize + 'px';
+        }
+      });
+      incBtn.addEventListener('click', () => {
+        if (currentSize < 22) {
+          currentSize += 1;
+          contentEl.style.fontSize = currentSize + 'px';
+        }
+      });
+    }
+    if (printBtn) {
+      printBtn.addEventListener('click', () => window.print());
+    }
+
+    // 2. Thanh tiến trình đọc & Nút cuộn lên đầu trang
+    const progressBar = document.getElementById('read-progress-bar');
+    const backToTop = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressBar && docHeight > 0) {
+        progressBar.style.width = Math.min(100, (scrollTop / docHeight) * 100) + '%';
+      }
+      if (backToTop) {
+        backToTop.style.display = scrollTop > 300 ? 'block' : 'none';
+      }
+    }, { passive: true });
+
+    if (backToTop) {
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    // 3. Tự động tính thời gian đọc (tốc độ trung bình 200 từ/phút)
+    const timeEl = document.getElementById('reading-time');
+    if (contentEl && timeEl) {
+      const text = contentEl.innerText || contentEl.textContent || '';
+      const words = text.trim().split(/\s+/).filter(Boolean).length;
+      const minutes = Math.max(1, Math.ceil(words / 200));
+      timeEl.textContent = `~${minutes} phút`;
+    }
+
+    // 4. Đếm Lượt xem & Lượt đọc thực sự trên GitHub Pages
+    const hostKey = window.location.hostname.replace(/[^a-z0-9]+/gi, '-').toLowerCase() || 'github-preop';
     const pageKey = (window.location.pathname || 'home')
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '') || 'home';
 
-    const sessionFlag = 'viewed_' + pageKey;
-    const hasViewedInSession = sessionStorage.getItem(sessionFlag);
+    const viewEl = document.getElementById('page-view-count');
+    const readEl = document.getElementById('page-read-count');
 
-    // Nếu đã xem trong phiên hiện tại thì chỉ lấy số lượt (không cộng dồn trùng lặp)
-    const endpoint = hasViewedInSession
-      ? `https://api.counterapi.dev/v1/${namespace}/${pageKey}`
-      : `https://api.counterapi.dev/v1/${namespace}/${pageKey}/up`;
+    function updateCounter(key, isIncrement, element) {
+      if (!element) return;
+      const url = isIncrement
+        ? `https://api.counterapi.dev/v1/${hostKey}/${key}/up`
+        : `https://api.counterapi.dev/v1/${hostKey}/${key}`;
 
-    fetch(endpoint)
-      .then((res) => res.json())
-      .then((data) => {
-        if (typeof data.count === 'number') {
-          viewEl.textContent = data.count.toLocaleString('vi-VN');
-          if (!hasViewedInSession) {
-            sessionStorage.setItem(sessionFlag, '1');
-          }
-        } else {
-          viewEl.textContent = '1';
+      fetch(url)
+        .then((res) => res.json())
+        .then((data) => {
+          element.textContent = (typeof data.count === 'number')
+            ? data.count.toLocaleString('vi-VN')
+            : '1';
+        })
+        .catch(() => {
+          element.textContent = '—';
+        });
+    }
+
+    // Lượt xem (View)
+    const viewFlag = 'viewed_' + pageKey;
+    const hasViewed = sessionStorage.getItem(viewFlag);
+    updateCounter(pageKey, !hasViewed, viewEl);
+    if (!hasViewed) sessionStorage.setItem(viewFlag, '1');
+
+    // Lượt đọc thực sự (Read): ở lại >= 10s VÀ cuộn >= 80% bài viết
+    const readKey = pageKey + '-reads';
+    const readFlag = 'read_' + pageKey;
+    const hasRead = sessionStorage.getItem(readFlag);
+    updateCounter(readKey, false, readEl);
+
+    if (!hasRead && readEl) {
+      let timePassed = false;
+      let scrolledEnough = false;
+      let readRecorded = false;
+
+      function tryRecordRead() {
+        if (timePassed && scrolledEnough && !readRecorded) {
+          readRecorded = true;
+          sessionStorage.setItem(readFlag, '1');
+          updateCounter(readKey, true, readEl);
         }
-      })
-      .catch(() => {
-        viewEl.textContent = '—';
-      });
+      }
+
+      setTimeout(() => {
+        timePassed = true;
+        tryRecordRead();
+      }, 10000);
+
+      window.addEventListener('scroll', () => {
+        if (scrolledEnough) return;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (docHeight <= 0 || (scrollTop / docHeight) >= 0.8) {
+          scrolledEnough = true;
+          tryRecordRead();
+        }
+      }, { passive: true });
+    }
   })();
 </script>
