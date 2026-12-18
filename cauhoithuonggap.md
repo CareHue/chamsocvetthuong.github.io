@@ -4,24 +4,43 @@ title: "Câu hỏi thường gặp"
 ---
 
 <style>
+  /* Thanh tiến trình đọc cố định trên cùng */
+  #read-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: linear-gradient(90deg, #0969da, #2da44e);
+    z-index: 9999;
+    transition: width 0.1s ease-out;
+  }
   .faq-content {
     line-height: 1.7;
     color: #24292e;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
   }
-  /* Thanh thông tin Lượt xem, Lượt đọc, Thời gian đọc */
+  /* Thanh thông tin Lượt xem, Lượt đọc, Thời gian đọc & Cỡ chữ */
   .med-meta-bar {
     display: flex;
     flex-wrap: wrap;
+    justify-content: space-between;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
     padding: 10px 16px;
     background-color: #f6f8fa;
     border: 1px solid #d0d7de;
     border-radius: 6px;
     margin-bottom: 20px;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     color: #57606a;
+  }
+  .med-meta-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
   }
   .med-meta-item {
     display: inline-flex;
@@ -35,7 +54,19 @@ title: "Câu hỏi thường gặp"
     padding: 2px 10px;
     border-radius: 999px;
   }
-  /* Công cụ tìm kiếm & Lọc chủ đề */
+  .font-controls button {
+    padding: 3px 9px;
+    border: 1px solid #d0d7de;
+    background: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #24292e;
+  }
+  .font-controls button:hover {
+    background: #eaeef2;
+  }
+  /* Hộp công cụ tìm kiếm & Lọc chủ đề */
   .faq-controls {
     background: #f6f8fa;
     border: 1px solid #d0d7de;
@@ -43,20 +74,37 @@ title: "Câu hỏi thường gặp"
     padding: 16px;
     margin-bottom: 20px;
   }
+  .faq-search-wrap {
+    position: relative;
+    margin-bottom: 12px;
+  }
   .faq-search-box {
     width: 100%;
-    padding: 10px 14px;
+    padding: 10px 38px 10px 14px;
     font-size: 0.98rem;
     border: 1px solid #d0d7de;
     border-radius: 6px;
     box-sizing: border-box;
     outline: none;
-    margin-bottom: 12px;
   }
   .faq-search-box:focus {
     border-color: #0969da;
     box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.15);
   }
+  .faq-clear-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    font-size: 1.2rem;
+    color: #57606a;
+    cursor: pointer;
+    display: none;
+    padding: 2px 6px;
+  }
+  .faq-clear-btn:hover { color: #cf222e; }
   .faq-toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -80,7 +128,7 @@ title: "Câu hỏi thường gặp"
     transition: all 0.2s;
   }
   .faq-filter-btn:hover, .faq-toggle-btn:hover {
-    background: #f3f4f6;
+    background: #eaeef2;
   }
   .faq-filter-btn.active {
     background: #0969da;
@@ -95,6 +143,7 @@ title: "Câu hỏi thường gặp"
     margin-bottom: 12px;
     background: #ffffff;
     overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
   }
   .faq-item[open] {
     border-color: #0969da;
@@ -111,21 +160,24 @@ title: "Câu hỏi thường gặp"
     background: #ffffff;
     user-select: none;
   }
+  .faq-item summary:hover {
+    background: #f8fafc;
+  }
   .faq-item summary::-webkit-details-marker { display: none; }
   .faq-item summary::after {
     content: "+";
-    font-size: 1.3rem;
+    font-size: 1.35rem;
     color: #0969da;
     font-weight: 400;
     margin-left: 12px;
+    flex-shrink: 0;
   }
   .faq-item[open] summary::after {
     content: "−";
   }
   .faq-body {
-    padding: 0 18px 16px;
+    padding: 14px 18px 16px;
     border-top: 1px solid #eaeef2;
-    padding-top: 14px;
   }
   .faq-cat-tag {
     display: inline-block;
@@ -163,14 +215,23 @@ title: "Câu hỏi thường gặp"
     font-size: 0.85rem;
     color: #57606a;
   }
-  /* Hộp cảnh báo & phản hồi hữu ích */
+  /* Hộp cảnh báo & hỗ trợ */
   .faq-note-box {
     padding: 12px 16px;
     background: #fff8c5;
     border-left: 4px solid #d4a72c;
     border-radius: 4px;
-    margin-top: 12px;
+    margin-top: 10px;
   }
+  .faq-support-box {
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: #f0f7ff;
+    border: 1px solid #b6d4fe;
+    border-left: 4px solid #0969da;
+    border-radius: 8px;
+  }
+  /* Đánh giá độ hữu ích */
   .faq-feedback {
     margin-top: 14px;
     padding-top: 10px;
@@ -193,39 +254,72 @@ title: "Câu hỏi thường gặp"
   .faq-fb-btn:hover { background: #f6f8fa; }
   .faq-empty {
     text-align: center;
-    padding: 24px;
+    padding: 28px 16px;
     color: #57606a;
+    background: #f6f8fa;
+    border: 1px dashed #d0d7de;
+    border-radius: 8px;
     display: none;
   }
+  #back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: #0969da;
+    color: #ffffff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    display: none;
+    z-index: 999;
+  }
+  #back-to-top:hover { background: #0550ae; }
 </style>
+
+<div id="read-progress-bar"></div>
+<button id="back-to-top" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
 
 <div class="faq-content" id="article-body">
 
-  <!-- Thanh thông tin: Lượt xem, Lượt đọc & Thời gian đọc -->
+  <!-- Thanh thông tin: Lượt xem, Lượt đọc, Thời gian đọc & Cỡ chữ -->
   <div class="med-meta-bar">
-    <span class="med-meta-item">
-      👁️ <strong>Lượt xem:</strong> <span id="page-view-count" class="med-badge">Đang tải...</span>
-    </span>
-    <span class="med-meta-item">
-      📖 <strong>Lượt đọc:</strong> <span id="page-read-count" class="med-badge">Đang tải...</span>
-    </span>
-    <span class="med-meta-item">
-      ⏱️ <strong>Thời gian đọc:</strong> <span id="reading-time" class="med-badge">Đang tính...</span>
-    </span>
+    <div class="med-meta-group">
+      <span class="med-meta-item">
+        👁️ <strong>Lượt xem:</strong> <span id="page-view-count" class="med-badge">Đang tải...</span>
+      </span>
+      <span class="med-meta-item">
+        📖 <strong>Lượt đọc:</strong> <span id="page-read-count" class="med-badge">Đang tải...</span>
+      </span>
+      <span class="med-meta-item">
+        ⏱️ <strong>Thời gian đọc:</strong> <span id="reading-time" class="med-badge">Đang tính...</span>
+      </span>
+    </div>
+    <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+      <span>Cỡ chữ:</span>
+      <button type="button" id="font-dec" title="Giảm cỡ chữ">A-</button>
+      <button type="button" id="font-inc" title="Tăng cỡ chữ">A+</button>
+    </div>
   </div>
 
   <!-- Thanh tìm kiếm & Bộ lọc câu hỏi -->
   <div class="faq-controls">
-    <input type="text" id="faq-search" class="faq-search-box" placeholder="🔍 Nhập từ khóa để tìm câu hỏi (vd: tắm, đau, thay băng, tắt máy...)" aria-label="Tìm kiếm câu hỏi">
+    <div class="faq-search-wrap">
+      <input type="text" id="faq-search" class="faq-search-box" placeholder="🔍 Nhập từ khóa để tìm câu hỏi (vd: tắm, đau, thay băng, tắt máy...)" aria-label="Tìm kiếm câu hỏi">
+      <button type="button" id="faq-clear" class="faq-clear-btn" title="Xóa tìm kiếm" aria-label="Xóa tìm kiếm">×</button>
+    </div>
     <div class="faq-toolbar">
       <div class="faq-filters" id="faq-filters">
-        <button class="faq-filter-btn active" data-filter="all">Tất cả (11)</button>
-        <button class="faq-filter-btn" data-filter="dieu-tri">Điều trị &amp; Thay băng</button>
-        <button class="faq-filter-btn" data-filter="sinh-hoat">Sinh hoạt hàng ngày</button>
-        <button class="faq-filter-btn" data-filter="an-toan">An toàn &amp; Sự cố</button>
+        <button type="button" class="faq-filter-btn active" data-filter="all">Tất cả <span class="cat-count"></span></button>
+        <button type="button" class="faq-filter-btn" data-filter="dieu-tri">Điều trị &amp; Thay băng <span class="cat-count"></span></button>
+        <button type="button" class="faq-filter-btn" data-filter="sinh-hoat">Sinh hoạt hàng ngày <span class="cat-count"></span></button>
+        <button type="button" class="faq-filter-btn" data-filter="an-toan">An toàn &amp; Sự cố <span class="cat-count"></span></button>
       </div>
       <div>
-        <button class="faq-toggle-btn" id="faq-toggle-all">Mở tất cả</button>
+        <button type="button" class="faq-toggle-btn" id="faq-toggle-all">Mở tất cả</button>
       </div>
     </div>
   </div>
@@ -233,7 +327,7 @@ title: "Câu hỏi thường gặp"
   <!-- Danh sách Hỏi đáp -->
   <div id="faq-list">
 
-    <details class="faq-item" data-category="dieu-tri" open>
+    <details class="faq-item" data-id="q1" data-category="dieu-tri" open>
       <summary>1. Liệu pháp hút áp lực âm được áp dụng trong bao lâu?</summary>
       <div class="faq-body">
         <span class="faq-cat-tag">Điều trị &amp; Thay băng</span>
@@ -242,7 +336,7 @@ title: "Câu hỏi thường gặp"
       </div>
     </details>
 
-    <details class="faq-item" data-category="dieu-tri">
+    <details class="faq-item" data-id="q2" data-category="dieu-tri">
       <summary>2. Cảm giác khi sử dụng liệu pháp hút áp lực âm như thế nào?</summary>
       <div class="faq-body">
         <span class="faq-cat-tag">Điều trị &amp; Thay băng</span>
@@ -252,7 +346,7 @@ title: "Câu hỏi thường gặp"
       </div>
     </details>
 
-    <details class="faq-item" data-category="dieu-tri">
+    <details class="faq-item" data-id="q3" data-category="dieu-tri">
       <summary>3. Tôi cần duy trì hệ thống máy hút áp lực âm hoạt động bao nhiêu giờ mỗi ngày?</summary>
       <div class="faq-body">
         <span class="faq-cat-tag">Điều trị &amp; Thay băng</span>
@@ -261,7 +355,7 @@ title: "Câu hỏi thường gặp"
       </div>
     </details>
 
-    <details class="faq-item" data-category="dieu-tri">
+    <details class="faq-item" data-id="q4" data-category="dieu-tri">
       <summary>4. Bao lâu thì cần thay băng vết thương?</summary>
       <div class="faq-body">
         <span class="faq-cat-tag">Điều trị &amp; Thay băng</span>
@@ -270,7 +364,7 @@ title: "Câu hỏi thường gặp"
       </div>
     </details>
 
-    <details class="faq-item" data-category="dieu-tri">
+    <details class="faq-item" data-id="q5" data-category="dieu-tri">
       <summary>5. Thay băng vết thương có gây đau không?</summary>
       <div class="faq-body">
         <span class="faq-cat-tag">Điều trị &amp; Thay băng</span>
@@ -279,7 +373,7 @@ title: "Câu hỏi thường gặp"
       </div>
     </details>
 
-    <details class="faq-item" data-category="dieu-tri">
+    <details class="faq-item" data-id="q6" data-category="dieu-tri">
       <summary>6. Băng vết thương sẽ trông như thế nào khi hệ thống hoạt động?</summary>
       <div class="faq-body">
         <span class="faq-cat-tag">Điều trị &amp; Thay băng</span>
@@ -288,7 +382,7 @@ title: "Câu hỏi thường gặp"
       </div>
     </details>
 
-    <details class="faq-item" data-category="an-toan">
+    <details class="faq-item" data-id="q7" data-category="an-toan">
       <summary>7. Liệu pháp hút áp lực âm có an toàn không?</summary>
       <div class="faq-body">
         <span class="faq-cat-tag">An toàn &amp; Sự cố</span>
@@ -298,7 +392,7 @@ title: "Câu hỏi thường gặp"
       </div>
     </details>
 
-    <details class="faq-item" data-category="sinh-hoat">
+    <details class="faq-item" data-id="q8" data-category="sinh-hoat">
       <summary>8. Tôi có thể vận động không?</summary>
       <div class="faq-body">
         <span class="faq-cat-tag">Sinh hoạt hàng ngày</span>
@@ -307,7 +401,7 @@ title: "Câu hỏi thường gặp"
       </div>
     </details>
 
-    <details class="faq-item" data-category="an-toan">
+    <details class="faq-item" data-id="q9" data-category="an-toan">
       <summary>9. Nếu hệ thống máy báo động thì sao?</summary>
       <div class="faq-body">
         <span class="faq-cat-tag">An toàn &amp; Sự cố</span>
@@ -316,7 +410,7 @@ title: "Câu hỏi thường gặp"
       </div>
     </details>
 
-    <details class="faq-item" data-category="sinh-hoat">
+    <details class="faq-item" data-id="q10" data-category="sinh-hoat">
       <summary>10. Tôi có thể tắm rửa không? Hướng dẫn các bước cụ thể</summary>
       <div class="faq-body">
         <span class="faq-cat-tag">Sinh hoạt hàng ngày</span>
@@ -355,7 +449,7 @@ title: "Câu hỏi thường gặp"
       </div>
     </details>
 
-    <details class="faq-item" data-category="an-toan">
+    <details class="faq-item" data-id="q11" data-category="an-toan">
       <summary>11. Nếu lỡ tắt máy thì phải làm thế nào?</summary>
       <div class="faq-body">
         <span class="faq-cat-tag">An toàn &amp; Sự cố</span>
@@ -369,23 +463,83 @@ title: "Câu hỏi thường gặp"
   </div>
 
   <div id="faq-empty" class="faq-empty">
-    Không tìm thấy câu hỏi nào phù hợp với từ khóa của bạn. Hãy thử từ khóa khác nhé!
+    😕 Không tìm thấy câu hỏi nào phù hợp với từ khóa của bạn. Hãy thử nhập từ khóa khác (ví dụ: <em>tắm</em>, <em>đau</em>, <em>thay băng</em>, <em>tắt máy</em>).
+  </div>
+
+  <!-- Hộp lưu ý hỗ trợ -->
+  <div class="faq-support-box">
+    <strong>📞 Bạn vẫn còn thắc mắc khác?</strong>
+    <p style="margin: 6px 0 0;">Nếu tình trạng vết thương có diễn biến bất thường (sốt, sưng đỏ, chảy máu, có mùi hôi) hoặc bạn gặp khó khăn khi vận hành máy, hãy liên hệ trực tiếp với <strong>bác sĩ điều trị hoặc điều dưỡng phụ trách</strong> để được hướng dẫn kịp thời.</p>
   </div>
 
 </div>
 
 <script>
   (function () {
-    // 1. Tính năng Tìm kiếm & Lọc câu hỏi theo chủ đề
-    const searchInput = document.getElementById('faq-search');
-    const filterBtns = document.querySelectorAll('.faq-filter-btn');
+    const contentEl = document.getElementById('article-body');
+
+    // 1. Điều chỉnh cỡ chữ (A- / A+)
+    let currentSize = 16;
+    const decBtn = document.getElementById('font-dec');
+    const incBtn = document.getElementById('font-inc');
+    if (decBtn && incBtn && contentEl) {
+      decBtn.addEventListener('click', () => {
+        if (currentSize > 13) {
+          currentSize -= 1;
+          contentEl.style.fontSize = currentSize + 'px';
+        }
+      });
+      incBtn.addEventListener('click', () => {
+        if (currentSize < 22) {
+          currentSize += 1;
+          contentEl.style.fontSize = currentSize + 'px';
+        }
+      });
+    }
+
+    // 2. Thanh tiến trình đọc & Nút lên đầu trang
+    const progressBar = document.getElementById('read-progress-bar');
+    const backToTop = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressBar && docHeight > 0) {
+        progressBar.style.width = Math.min(100, (scrollTop / docHeight) * 100) + '%';
+      }
+      if (backToTop) {
+        backToTop.style.display = scrollTop > 350 ? 'block' : 'none';
+      }
+    }, { passive: true });
+
+    if (backToTop) {
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    // 3. Tự động đếm số câu hỏi cho từng nút lọc
     const faqItems = document.querySelectorAll('.faq-item');
+    const filterBtns = document.querySelectorAll('.faq-filter-btn');
+    filterBtns.forEach((btn) => {
+      const cat = btn.getAttribute('data-filter');
+      const countEl = btn.querySelector('.cat-count');
+      if (!countEl) return;
+      const count = cat === 'all'
+        ? faqItems.length
+        : Array.from(faqItems).filter((item) => item.getAttribute('data-category') === cat).length;
+      countEl.textContent = `(${count})`;
+    });
+
+    // 4. Tìm kiếm & Lọc câu hỏi theo chủ đề
+    const searchInput = document.getElementById('faq-search');
+    const clearBtn = document.getElementById('faq-clear');
     const emptyMsg = document.getElementById('faq-empty');
     const toggleAllBtn = document.getElementById('faq-toggle-all');
     let currentFilter = 'all';
 
     function applyFilters() {
       const keyword = (searchInput.value || '').trim().toLowerCase();
+      clearBtn.style.display = keyword ? 'block' : 'none';
       let visibleCount = 0;
 
       faqItems.forEach((item) => {
@@ -397,7 +551,7 @@ title: "Câu hỏi thường gặp"
         if (matchCat && matchText) {
           item.style.display = '';
           visibleCount++;
-          if (keyword) item.open = true; // Tự động mở khi đang tìm kiếm
+          if (keyword) item.open = true;
         } else {
           item.style.display = 'none';
         }
@@ -407,6 +561,11 @@ title: "Câu hỏi thường gặp"
     }
 
     searchInput.addEventListener('input', applyFilters);
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      applyFilters();
+      searchInput.focus();
+    });
 
     filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -427,8 +586,21 @@ title: "Câu hỏi thường gặp"
       toggleAllBtn.textContent = allOpen ? 'Thu gọn' : 'Mở tất cả';
     });
 
-    // 2. Tính năng đánh giá "Câu trả lời có hữu ích không?"
-    document.querySelectorAll('.faq-feedback').forEach((box, idx) => {
+    // 5. Đánh giá "Thông tin có hữu ích không?" (Lưu trạng thái bằng localStorage)
+    document.querySelectorAll('.faq-item').forEach((item) => {
+      const qId = item.getAttribute('data-id');
+      const box = item.querySelector('.faq-feedback');
+      if (!box) return;
+
+      const saved = localStorage.getItem('faq_fb_' + qId);
+      if (saved === 'yes') {
+        box.innerHTML = '<span>🙏 Cảm ơn bạn đã phản hồi thông tin hữu ích!</span>';
+        return;
+      } else if (saved === 'no') {
+        box.innerHTML = '<span>💬 Cảm ơn bạn! Hãy liên hệ nhân viên y tế để được giải đáp chi tiết hơn.</span>';
+        return;
+      }
+
       box.innerHTML = `
         <span>Thông tin này có hữu ích không?</span>
         <button type="button" class="faq-fb-btn" data-val="yes">👍 Có</button>
@@ -436,15 +608,15 @@ title: "Câu hỏi thường gặp"
       `;
       box.querySelectorAll('.faq-fb-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
+          localStorage.setItem('faq_fb_' + qId, btn.dataset.val);
           box.innerHTML = btn.dataset.val === 'yes'
-            ? '<span>🙏 Cảm ơn bạn đã phản hồi!</span>'
+            ? '<span>🙏 Cảm ơn bạn đã phản hồi thông tin hữu ích!</span>'
             : '<span>💬 Cảm ơn bạn! Hãy liên hệ nhân viên y tế để được giải đáp chi tiết hơn.</span>';
         });
       });
     });
 
-    // 3. Tự động tính thời gian đọc (chuẩn 200 từ/phút)
-    const contentEl = document.getElementById('article-body');
+    // 6. Tự động tính thời gian đọc (tốc độ trung bình 200 từ/phút)
     const timeEl = document.getElementById('reading-time');
     if (contentEl && timeEl) {
       const text = contentEl.innerText || contentEl.textContent || '';
@@ -453,7 +625,7 @@ title: "Câu hỏi thường gặp"
       timeEl.textContent = `~${minutes} phút`;
     }
 
-    // 4. Đếm Lượt xem & Lượt đọc thực sự trên GitHub Pages
+    // 7. Đếm Lượt xem & Lượt đọc thực sự trên GitHub Pages
     const hostKey = window.location.hostname.replace(/[^a-z0-9]+/gi, '-').toLowerCase() || 'github-npwt';
     const pageKey = (window.location.pathname || 'home')
       .toLowerCase()
@@ -523,6 +695,3 @@ title: "Câu hỏi thường gặp"
     }
   })();
 </script>
-
-
-
