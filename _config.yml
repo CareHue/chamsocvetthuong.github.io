@@ -19,15 +19,13 @@ baseurl: "/chamsocvetthuong.github.io"
 
 navbar-links:
 Trang chủ: "trangchu"
-Liệu pháp hút áp lực âm: "lieuphaphutam"
-Chăm sóc:
+  Liệu pháp phút áp lực âm: "lieuphaphutam"
+  Chăm sóc:
     - Chăm sóc trước phẫu thuật: "cstruocphauthuat"
     - Chăm sóc sau phẫu thuật: "cssauphauthuat"
     - Chăm sóc vết thương tại nhà: "cstainha"
   Câu hỏi thường gặp: "cauhoithuonggap"
 
-# Cho phép các mục menu con hiển thị đầy đủ, không bị cắt chữ
-navbar-var-length: true
 
 ################
 # --- Logo --- #
