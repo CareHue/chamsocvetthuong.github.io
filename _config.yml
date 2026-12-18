@@ -1,16 +1,18 @@
 ###########################################################
 ### Cấu hình website - Beautiful Jekyll (GitHub Pages)
+### Đơn vị: Khoa Điều Dưỡng - ĐH Y Dược Huế
 ###########################################################
 
 ############################
 # --- Thông tin chính --- #
 ############################
 
-# Tên website (Không dùng <br> ở đây để tránh lỗi hiển thị trên tab trình duyệt)
 title: "CHĂM SÓC VẾT THƯƠNG"
+author: "Khoa Điều Dưỡng - Chuyên nghiệp & Hiệu quả"
 
-# Tên tác giả / đơn vị hiển thị ở chân trang (Footer)
-author: "Chuyên nghiệp & Hiệu quả"
+# Bắt buộc khai báo chuẩn cho GitHub Pages khi dùng project repo
+url: "https://dhydhue.github.io"
+baseurl: "/chamsocvetthuong.github.io"
 
 ###############################################
 # --- Thanh menu điều hướng (Navbar) --- #
@@ -25,17 +27,14 @@ navbar-links:
     - Chăm sóc vết thương tại nhà: "cstainha"
   Câu hỏi thường gặp: "cauhoithuonggap"
 
-# Cho phép các mục menu con hiển thị dài hơn mà không bị cắt chữ
 navbar-var-length: true
 
 ################
 # --- Logo --- #
 ################
 
-# Logo hiển thị trên thanh menu (nên đặt tên file không có dấu cách, ví dụ logo-1.png)
-avatar: "/assets/img/logo 1.png"
-
-# Bo tròn logo
+# Dùng %20 cho dấu cách (hoặc đổi tên file ảnh thành logo-1.png cho an toàn)
+avatar: "/assets/img/logo%201.png"
 round-avatar: true
 
 #####################################
@@ -44,33 +43,19 @@ round-avatar: true
 
 social-network-links:
   email: "htttrang.humed@hueuni.edu.vn"
-#  facebook:
-#  youtube:
-#  telephone:
 
-# Đường dẫn website hiển thị đẹp ở chân trang
 url-pretty: "dhydhue.github.io/chamsocvetthuong.github.io"
-
-# Hiển thị tên website kèm theo tiêu đề từng trang trên tab trình duyệt
 title-on-all-pages: true
-
-# Từ khóa SEO giúp tìm kiếm Google dễ thấy hơn
 keywords: "chăm sóc vết thương, liệu pháp hút áp lực âm, NPWT, VAC, điều dưỡng, Đại học Y Dược Huế"
 
 ###########################
 # --- Tùy chọn chung --- #
 ###########################
 
-# Số từ trích dẫn tối đa trên trang danh sách bài viết
 excerpt_length: 50
 feed_show_excerpt: true
 feed_show_tags: true
-
-# Bật nút tìm kiếm bài viết trên thanh menu
 post_search: true
-
-# Nút chỉnh sửa trang trên GitHub (bật nếu muốn điều dưỡng cập nhật nhanh)
-#edit_page_button: true
 
 ######################################
 # --- Tông màu Y khoa chuyên nghiệp --- #
@@ -90,30 +75,13 @@ footer-text-col: "#57606A"
 footer-link-col: "#0969DA"
 footer-hover-col: "#0550AE"
 
-# Màu thanh địa chỉ trình duyệt trên điện thoại (Android/iOS)
 mobile-theme-col: "#0969DA"
-
-# File CSS/JS dùng chung (nếu bạn muốn tách CSS ra file riêng sau này)
-#site-css:
-#  - "/assets/css/custom-styles.css"
-#site-js:
-#  - "/assets/js/custom-script.js"
-
-#################################
-# --- Thống kê truy cập --- #
-#################################
-
-#gtag: "G-XXXXXXXXXX"
-#cloudflare_analytics: ""
 
 #################################
 # --- Định dạng & Hệ thống --- #
 #################################
 
-# Định dạng ngày kiểu Việt Nam (VD: 18/12/2026)
 date_format: "%d/%m/%Y"
-
-# Múi giờ Việt Nam
 timezone: "Asia/Ho_Chi_Minh"
 markdown: kramdown
 highlighter: rouge
@@ -123,7 +91,6 @@ paginate: 5
 kramdown:
   input: GFM
 
-# Giá trị mặc định cho bài viết (posts) và trang (pages)
 defaults:
   - scope:
       path: ""
@@ -137,7 +104,6 @@ defaults:
     values:
       layout: "page"
 
-# Loại trừ các file không cần thiết khi build website
 exclude:
   - CHANGELOG.md
   - CNAME
