@@ -435,7 +435,7 @@ title: "Liệu pháp hút áp lực âm là gì?"
     <li><strong>Tăng cường lưu thông máu:</strong> Cải thiện tuần hoàn đến vùng tổn thương giúp vết thương lành nhanh hơn.</li>
     <li><strong>Giảm khó chịu:</strong> Giảm sưng, viêm và đau giúp người bệnh cảm thấy dễ chịu hơn.</li>
     <li><strong>Thu nhỏ kích thước vết thương:</strong> Hỗ trợ kéo mép và đẩy nhanh quá trình phục hồi.</li>
-    <li><strong>Giảm số lần thay băng:</strong> Do tạo áp lực âm liên tục, giúp hút dịch tiết, kiểm soát môi trường vết thương và duy trì hệ thống băng kín. </strong>Chỉ thay băng sau khi tháo hệ thống hút áp lực âm </strong>.</li>
+    <li><strong>Giảm số lần thay băng:</strong> Do tạo áp lực âm liên tục, giúp hút dịch tiết, kiểm soát môi trường vết thương và duy trì hệ thống băng kín. Chỉ thay băng sau khi tháo hệ thống hút áp lực âm.</li>
     <li><strong>Thời gian nằm viện ngắn hơn:</strong> Nâng cao hiệu quả điều trị và tối ưu quá trình phục hồi.</li>
   </ul>
 
