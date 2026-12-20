@@ -356,10 +356,10 @@ title: "Câu hỏi thường gặp"
     </details>
 
     <details class="faq-item" data-id="q4" data-category="dieu-tri">
-      <summary>4. Bao lâu thì cần thay băng vết thương?</summary>
+      <summary>4. Sau bao lâu mới thay băng vết thương?</summary>
       <div class="faq-body">
         <span class="faq-cat-tag">Điều trị &amp; Thay băng</span>
-        <p>Thời gian thay băng phụ thuộc vào tình trạng vết thương, thường là mỗi <strong>48–72 giờ</strong> (tối thiểu 3 lần/tuần). Trong một số trường hợp nhiễm trùng hoặc vết thương nhiều dịch, có thể cần thay băng thường xuyên hơn theo chỉ định của nhân viên y tế.</p>
+        <p>Thời gian thay băng phụ thuộc vào tình trạng vết thương, thường là mỗi <strong> sau 72 giờ (sau khi tháo hệ thống hút áp lực âm)</strong>. rong một số trường hợp nhiễm trùng hoặc vết thương nhiều dịch thay băng theo chỉ định của nhân viên y tế.</p>
         <div class="faq-feedback"></div>
       </div>
     </details>
