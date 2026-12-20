@@ -32,7 +32,7 @@ navbar-links:
 ################
 
 # Dùng %20 cho dấu cách (hoặc đổi tên file thành logo-1.png cho gọn)
-avatar: "/assets/img/logo%201.png"
+avatar: "/assets/img/khoa.jpg"
 round-avatar: true
 
 #####################################
