@@ -487,7 +487,7 @@ title: "Liệu pháp hút áp lực âm là gì?"
     </li>
     <li>
       <span class="step-badge">5</span>
-      <div><strong>Theo dõi và thay băng:</strong> Băng sẽ được thay theo chỉ định của nhân viên y tế. </strong>.</div>
+      <div><strong>Theo dõi và thay băng:</strong> Băng sẽ được thay theo chỉ định của nhân viên y tế.</div>
     </li>
   </ul>
 
