@@ -359,7 +359,7 @@ title: "Câu hỏi thường gặp"
       <summary>4. Sau bao lâu mới thay băng vết thương?</summary>
       <div class="faq-body">
         <span class="faq-cat-tag">Điều trị &amp; Thay băng</span>
-        <p>Thời gian thay băng phụ thuộc vào tình trạng vết thương, thường là mỗi <strong> sau 72 giờ (sau khi tháo hệ thống hút áp lực âm)</strong>. rong một số trường hợp nhiễm trùng hoặc vết thương nhiều dịch thay băng theo chỉ định của nhân viên y tế.</p>
+        <p>Thời gian thay băng phụ thuộc vào tình trạng vết thương, thường là từ <strong> sau 72 giờ (sau khi tháo hệ thống hút áp lực âm)</strong>. Trong một số trường hợp nhiễm trùng hoặc vết thương nhiều dịch thay băng theo chỉ định của nhân viên y tế.</p>
         <div class="faq-feedback"></div>
       </div>
     </details>
@@ -454,7 +454,7 @@ title: "Câu hỏi thường gặp"
       <div class="faq-body">
         <span class="faq-cat-tag">An toàn &amp; Sự cố</span>
         <div class="faq-note-box">
-          Nếu vô tình nhấn nút <strong>TẮT</strong>, bạn chỉ cần <strong>nhấn lại nút đó để bật máy lên</strong>. Hệ thống sẽ tự động khôi phục các cài đặt ban đầu và tiếp tục liệu pháp.
+          Nếu vô tình nhấn nút <strong>TẮT</strong>, chỉ cần <strong>nhấn lại nút đó để bật máy lên</strong>. Hệ thống sẽ tự động khôi phục các cài đặt ban đầu và tiếp tục liệu pháp.
         </div>
         <div class="faq-feedback"></div>
       </div>
