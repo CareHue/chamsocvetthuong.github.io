@@ -311,15 +311,15 @@ title: "Chăm sóc sau phẫu thuật"
   <div class="video-grid">
     <div>
       <div class="video-wrapper">
-        <iframe src="https://www.youtube.com/embed/TPIXfvZj24I" title="Bài tập vận động 1" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/AdfCXTtCVTk" title="Bài tập vận động 1" allowfullscreen></iframe>
       </div>
-      <p class="video-caption">Bài tập vận động 1 (<a href="https://www.youtube.com/watch?v=TPIXfvZj24I" target="_blank" rel="noopener">Mở trên YouTube</a>)</p>
+      <p class="video-caption">Bài tập vận động 1 (<a href="https://www.youtube.com/embed/AdfCXTtCVTk" target="_blank" rel="noopener">Mở trên YouTube</a>)</p>
     </div>
     <div>
       <div class="video-wrapper">
-        <iframe src="https://www.youtube.com/embed/AdfCXTtCVTk" title="Bài tập vận động 2" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/TPIXfvZj24I" title="Bài tập vận động 2" allowfullscreen></iframe>
       </div>
-      <p class="video-caption">Bài tập vận động 2 (<a href="https://www.youtube.com/watch?v=AdfCXTtCVTk" target="_blank" rel="noopener">Mở trên YouTube</a>)</p>
+      <p class="video-caption">Bài tập vận động 2 (<a href="https://www.youtube.com/embed/TPIXfvZj24I" target="_blank" rel="noopener">Mở trên YouTube</a>)</p>
     </div>
   </div>
 
